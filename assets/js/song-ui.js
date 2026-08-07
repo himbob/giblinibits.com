@@ -1,14 +1,13 @@
 "use strict";
 
-window.AaronSongUI = (function () {
-  const SITE_URL = "https://www.aaronruddick.com";
-  const ARTIST_NAME = "Aaron Ruddick";
-  const LINK_ORDER = ["spotify", "youtube", "listen", "review", "appleMusic", "amazonMusic"];
+window.GiblinibitsSongUI = (function () {
+  const SITE_URL = "https://giblinibits.com";
+  const ARTIST_NAME = "Giblinibits";
+  const LINK_ORDER = ["spotify", "youtube", "listen", "appleMusic", "amazonMusic"];
   const LINK_LABELS = {
     spotify: "Spotify",
     youtube: "YouTube",
     listen: "Listen",
-    review: "Review",
     appleMusic: "Apple Music",
     amazonMusic: "Amazon Music"
   };
@@ -18,15 +17,12 @@ window.AaronSongUI = (function () {
     return SITE_URL;
   }
 
-  function sitePrefix() {
-    return window.location.pathname.includes("/artist/") ? "../" : "";
-  }
+  function sitePrefix() { return ""; }
 
   function fromSiteRoot(path) {
     if (!path) return "";
     const clean = String(path).replace(/^\.\//, "");
-    if (/^https?:\/\//.test(clean)) return clean;
-    if (clean.startsWith("/")) return clean;
+    if (/^https?:\/\//.test(clean) || clean.startsWith("/")) return clean;
     return sitePrefix() + clean;
   }
 
@@ -45,41 +41,17 @@ window.AaronSongUI = (function () {
       .replaceAll("'", "&#039;");
   }
 
-  function attr(value) {
-    return String(value ?? "").replaceAll('"', "%22").trim();
-  }
-
-  function cssToken(value) {
-    return String(value || "song")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "song";
-  }
-
-  function linkLabel(key) {
-    return LINK_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1);
-  }
-
-  function detailUrl(song) {
-    return `${sitePrefix()}song.html?id=${encodeURIComponent(song.id || "")}`;
-  }
-
-  function imageFitClass(song, baseClass) {
-    return song && song.imageFit === "contain" ? `${baseClass} ${baseClass}--contain` : baseClass;
-  }
+  function attr(value) { return String(value ?? "").replaceAll('"', "%22").trim(); }
+  function cssToken(value) { return String(value || "song").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song"; }
+  function linkLabel(key) { return LINK_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1); }
+  function detailUrl(song) { return `song.html?id=${encodeURIComponent(song.id || "")}`; }
+  function imageFitClass(song, baseClass) { return song && song.imageFit === "contain" ? `${baseClass} ${baseClass}--contain` : baseClass; }
 
   function orderedLinks(song) {
     const links = song && song.links ? song.links : {};
     const ordered = [];
-
-    LINK_ORDER.forEach((key) => {
-      if (links[key]) ordered.push([key, links[key]]);
-    });
-
-    Object.keys(links).forEach((key) => {
-      if (!LINK_ORDER.includes(key) && links[key]) ordered.push([key, links[key]]);
-    });
-
+    LINK_ORDER.forEach((key) => { if (links[key]) ordered.push([key, links[key]]); });
+    Object.keys(links).forEach((key) => { if (!LINK_ORDER.includes(key) && links[key]) ordered.push([key, links[key]]); });
     return ordered;
   }
 
@@ -94,38 +66,24 @@ window.AaronSongUI = (function () {
       const primary = index === 0 ? " btnPrimary" : "";
       buttons.push(`<a class="${classes}${primary}" href="${attr(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel(key))}</a>`);
     });
-
-    if (includeDetails) {
-      buttons.push(`<a class="${classes}" href="${attr(detailUrl(song))}">Details</a>`);
-    }
-
-    if (includeAllSongs) {
-      buttons.push(`<a class="${classes}" href="${sitePrefix()}songs.html">All songs</a>`);
-    }
-
+    if (includeDetails) buttons.push(`<a class="${classes}" href="${attr(detailUrl(song))}">Details</a>`);
+    if (includeAllSongs) buttons.push(`<a class="${classes}" href="songs.html">All noise</a>`);
     return buttons.join("");
   }
 
-  function songDescription(song) {
-    return song.tagline || song.about || `${song.title || "Song"} by ${ARTIST_NAME}.`;
-  }
+  function songDescription(song) { return song.tagline || song.about || `${song.title || "Song"} by ${ARTIST_NAME}.`; }
 
   function songSchema(song) {
-    const sameAs = orderedLinks(song).map(([, url]) => url);
     const data = {
       "@context": "https://schema.org",
       "@type": "MusicRecording",
       "name": song.title || "Untitled song",
       "description": songDescription(song),
-      "byArtist": {
-        "@type": "MusicGroup",
-        "name": ARTIST_NAME,
-        "url": pageOrigin() + "/"
-      },
+      "byArtist": { "@type": "MusicGroup", "name": ARTIST_NAME, "url": pageOrigin() + "/" },
       "url": pageOrigin() + "/song.html?id=" + encodeURIComponent(song.id || ""),
       "image": absoluteUrl(song.image || "")
     };
-
+    const sameAs = orderedLinks(song).map(([, url]) => url);
     if (song.releaseDate) data.datePublished = song.releaseDate;
     if (sameAs.length) data.sameAs = sameAs;
     return data;
@@ -135,7 +93,7 @@ window.AaronSongUI = (function () {
     return {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Aaron Ruddick songs",
+      "name": "Giblinibits audio evidence",
       "itemListElement": songs.map((song, index) => ({
         "@type": "ListItem",
         "position": index + 1,
@@ -151,12 +109,7 @@ window.AaronSongUI = (function () {
       "@type": "MusicGroup",
       "name": ARTIST_NAME,
       "url": pageOrigin() + "/",
-      "sameAs": [
-        "https://open.spotify.com/artist/1kTKYkeaNmBaThYCrIlWmU",
-        "https://www.youtube.com/@aaron.ruddick",
-        "https://music.apple.com/us/artist/aaron-ruddick/1789224584",
-        "https://www.amazon.com/music/player/artists/B0DSGNPM4B/aaron-ruddick"
-      ]
+      "description": "Comedy music, crooked little stories, and whatever else escapes the lab."
     };
   }
 
@@ -189,7 +142,6 @@ window.AaronSongUI = (function () {
     const desc = songDescription(song);
     const image = absoluteUrl(song.image || "");
     const url = pageOrigin() + "/song.html?id=" + encodeURIComponent(song.id || "");
-
     document.title = title;
     upsertMeta('meta[name="description"]', "content", desc);
     upsertMeta('meta[property="og:title"]', "content", title);
@@ -198,28 +150,7 @@ window.AaronSongUI = (function () {
     upsertMeta('meta[property="og:url"]', "content", url);
     upsertMeta('meta[property="og:type"]', "content", "music.song");
     upsertMeta('meta[name="twitter:card"]', "content", "summary_large_image");
-    upsertMeta('meta[name="twitter:title"]', "content", title);
-    upsertMeta('meta[name="twitter:description"]', "content", desc);
-    upsertMeta('meta[name="twitter:image"]', "content", image);
   }
 
-  return {
-    ARTIST_NAME,
-    SITE_URL,
-    absoluteUrl,
-    artistSchema,
-    attr,
-    cssToken,
-    detailUrl,
-    escapeHtml,
-    fromSiteRoot,
-    imageFitClass,
-    injectJsonLd,
-    orderedLinks,
-    renderLinkButtons,
-    setSongMeta,
-    sitePrefix,
-    songListSchema,
-    songSchema
-  };
+  return { ARTIST_NAME, SITE_URL, absoluteUrl, artistSchema, attr, cssToken, detailUrl, escapeHtml, fromSiteRoot, imageFitClass, injectJsonLd, orderedLinks, renderLinkButtons, setSongMeta, sitePrefix, songListSchema, songSchema };
 })();
