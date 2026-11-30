@@ -36,7 +36,7 @@ button,input,textarea{font:inherit}
 .heroGrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:118px;padding-bottom:94px}
 .heroContent{min-width:0;max-width:750px;container-type:inline-size}.eyebrow,.pageKicker{margin:0 0 16px;color:#c97b70;font-size:.875rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
 .title{margin:0;font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:900;line-height:.87;text-transform:uppercase;letter-spacing:-.025em}
-.displayTitle{font-size:clamp(1.8rem,14cqi,6rem);white-space:nowrap;color:var(--paper);text-shadow:3px 3px 0 var(--red-dark)}
+.displayTitle{font-size:clamp(1.8rem,14cqi,6rem);white-space:nowrap;word-spacing:.14em;color:var(--paper);text-shadow:3px 3px 0 var(--red-dark)}
 .heroDeclaration{max-width:760px;margin:26px 0 16px;font:700 clamp(27px,3.6vw,50px)/1.03 Georgia,serif;letter-spacing:-.035em}.heroDeclaration em{color:#d28b81;font-style:italic}
 .sub{max-width:60ch;margin:17px 0 25px;color:var(--muted-paper);font-size:1rem;line-height:1.68}.heroSub{max-width:58ch;color:#d8d1c5;font-size:17px}
 .ctaRow,.linksRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:21px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:12px 17px;border:1px solid rgba(233,227,215,.52);background:transparent;color:var(--paper);font-size:.875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease}.btn:hover{border-color:var(--paper);background:rgba(233,227,215,.08)}.btnPrimary{border-color:var(--red);background:var(--red);color:var(--paper-soft)}.btnPrimary:hover{border-color:#a8443a;background:#a8443a}
@@ -69,7 +69,7 @@ button,input,textarea{font:inherit}
 .topbar{position:sticky;background:var(--ink);backdrop-filter:none}
 .topbarInner{flex-wrap:wrap;gap:14px}
 .nav a,.footerNav a{display:inline-flex;align-items:center;min-height:44px}
-.brand,.footerBrand{font-size:.875rem;letter-spacing:.08em}
+.brand,.footerBrand{font-size:.875rem;letter-spacing:.08em;white-space:nowrap}
 .nav{letter-spacing:.045em}
 .nav a{padding:10px 8px}
 .heroGrid{padding-top:64px;padding-bottom:80px}

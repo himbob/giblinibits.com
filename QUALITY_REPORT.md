@@ -2,7 +2,7 @@
 
 ## Changes
 
-The Reverse Hind Lick is now the featured first Giblinibits release on the home and releases pages, using only the supplied artwork. Three optimized WebP sizes retain the full composition. No date, audio URL, streaming destination, biography, social account, or mailing list has been invented.
+The Reverse Hind Lick is now the featured first Gibli Nibits release on the home and releases pages, using only the supplied artwork. Three optimized WebP sizes retain the full composition. No date, audio URL, streaming destination, biography, social account, or mailing list has been invented.
 
 The original vintage editorial palette, Impact/Georgia/Arial typography, G mark, textured surfaces, and comedy persona are retained. The title's explicit `wbr` is removed. Its size now follows its own container through `cqi`, with zero-minimum grid tracks and a nonwrapping heading. Body/hero overflow masking is removed; decorative overflow and card shadows are bounded. The artist name remains visible in the mobile header. Mobile section spacing and card minimum heights are reduced.
 
@@ -12,7 +12,7 @@ Navigation now supports keyboard operation, Escape focus restoration, outside-cl
 
 The existing Formspree action is preserved. Required email/message fields have native validation, a whitespace-message check, pending/disabled-button state, live status announcements, success reset, error recovery that preserves input, and a 20-second timeout that explicitly reports uncertain delivery. Contact-data disclosure identifies Formspree. No actual form submissions were sent.
 
-Canonical URLs, descriptions, Open Graph fields, artwork metadata, and Twitter cards are standardized. The existing MusicGroup JSON-LD remains factual. The existing Giblinibits favicon is retained. `robots.txt` points to the sitemap; placeholder/redirect pages remain `noindex` and outside it. CSS and JavaScript versions are bumped to `20261130-1`. The legacy press path now leads to Giblinibits contact instead of another artist's press destination. Unused inherited assets are inventoried in README and retained to preserve source content.
+Canonical URLs, descriptions, Open Graph fields, artwork metadata, and Twitter cards are standardized. The existing MusicGroup JSON-LD remains factual. The existing Gibli Nibits favicon is retained. `robots.txt` points to the sitemap; placeholder/redirect pages remain `noindex` and outside it. CSS and JavaScript versions are bumped to `20261130-2`. The legacy press path now leads to Gibli Nibits contact instead of another artist's press destination. Unused inherited assets are inventoried in README and retained to preserve source content.
 
 ## Executed verification
 
@@ -33,3 +33,11 @@ Canonical URLs, descriptions, Open Graph fields, artwork metadata, and Twitter c
 GitHub Pages publishes the root of `main`; `CNAME` is `giblinibits.com`. The domain resolves to GitHub Pages IPs, www resolves through `himbob.github.io`, HTTPS is enforced, and the certificate is approved for apex and www. Read-only checks confirm HTTP and www redirect to the HTTPS apex.
 
 The exact post-push build and public content are checked separately after publication. GitHub Pages controls production compression/cache lifetimes; the local Python preview does not emulate these headers. Automated accessibility checks are supplemented by visual and keyboard inspection, but this is not a screen-reader certification or a cross-browser/device-lab test. Live Formspree delivery and ownership remain unverified because a real submission was not authorized. Listening links can be added when supplied.
+
+## Official artist branding correction
+
+The official artist name is **Gibli Nibits**, exactly two words. Updated every active page, heading, navigation/footer brand, page title, metadata description/site name, JSON-LD artist name, accessibility label, form subject, copyright notice, and README. The existing domain, repository name, exact title The Reverse Hind Lick, and January 1, 2027 coming-soon date are preserved. No audio, streaming links, or social accounts have been added. Ambiguous release-preview buttons now lead to release details with factual labels.
+
+The release cover is unchanged following the user's instruction. `og.png` is now a separate 1200×630 sharing card, composed from an editable HTML layout and the existing supplied portrait artwork with `object-fit: contain`; both characters are shown in full without stretching or cropping. Open Graph image dimensions/type/alt text and a new image query version match this asset. Shared asset version: `20261130-2`.
+
+Re-executed 42 page/viewport combinations and 12 axe scans: no layout problems, broken images, browser exceptions, failed resource requests, or accessibility violations. Keyboard/mobile navigation, skip link, validation, simulated form states, no-JavaScript fallback, breakpoint sweep and 200% root-font check passed again. Final targeted checks additionally verified the exact two-word artist spelling, distinct visual word spacing, a single-line hero at all seven requested widths, preserved date/domain, contact subject, and sharing metadata. No real form submissions were sent. The source scan found no incorrect artist spelling outside the intentionally unchanged domain/repository name. Static audit: 140 references, zero errors.
