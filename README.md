@@ -1,134 +1,37 @@
-<h1 align=center>
-<img src="Logotype 1024 .svg" width=80%>
-</h1>
+# Giblinibits
 
-Free website template built for musicians / artists to promote their music and connect with their audience. 
+Official static website for Giblinibits: comedy music and other bad decisions.
 
-## Features
+## Content and assets
 
-* Customizable hero images and responsive picture modal
-* Javascript based music player and YouTube thumbnail generator optimzed for page loading
-* Mailing list and contact form with validation and back-end integration
-* Additional sections inlcuding an about, merch, news press, and shows section
-* Project code meets HTML and CSS W3C validation compliance (excluding the black and white css skin)
+- `index.html`: introduction, premise, featured release, contact form.
+- `songs.html`: The Reverse Hind Lick, the first release, using the supplied artwork.
+- `song.html`: legacy placeholder, kept `noindex` and excluded from the sitemap.
+- `terms.html`: copyright and contact-data information.
+- `services.html`: legacy redirect to the existing Aaron Ruddick services page.
+- `assets/press.html`: legacy redirect to Giblinibits contact, kept `noindex`.
+- `assets/css/artist.css` and `assets/js/artist.js`: shared styling and progressive enhancements.
+- `assets/img/the-reverse-hind-lick*.webp`: optimized full-frame versions of the supplied artwork; no crop or invented artwork.
+- `favicon.png`: existing Giblinibits G mark.
 
-## Getting Started
+No release date, streaming URL, social account, or subscription service has been supplied. Add confirmed listening links to `songs.html` when available. Do not turn contact enquiries into mailing-list subscriptions.
 
-Note: It is recommended you use a local web server set up with php and a mail server for full testing functionality.
+The unused `assets/logos-v-1/`, `assets/logos-v-2/`, `assets/img/logo_primary_black.png`, root `Logotype 1024 .svg`, `pictures/`, `assets/MiniTime.mp4`, `assets/NewSongDemo.mov`, and `og.png` are inherited archives. They are not referenced by the active website. They remain to preserve existing source content; do not use them as Giblinibits branding. The old Aaron update notes are historical, not current site instructions.
 
-To edit the header and nav:
-1) Replace with your artist / band name in id "logo"
-2) Update the nav links to your own
+## Preview and verification
 
-To edit the home section:
+No build step or production dependencies are required:
 
-1) Substitute your picture name in class "hero" in style.css
-2) Edit your tagline, call-to-action (CTA), and CTA link in the class "home" in index.html
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
 
-To edit the mailing list:
+Open `http://127.0.0.1:8765/`. Browser verification should include widths 320, 375, 390, 768, 1024, 1440 and 1920, keyboard navigation, no-JavaScript navigation, native validation, and axe/Lighthouse where available. Test form submission with intercepted responses only; do not send real messages without permission.
 
-1) Create your own Google Sheets mailing list by following the tutorial by David McCoy: https://medium.com/@dmccoy/how-to-submit-an-html-form-to-google-sheets-without-google-forms-b833952cc175
-2) Replace your newly created google sheets link via "url" in mailingList.js
-3) Substitute your call-to-action and tagline in the index.html
+The Formspree action is the existing `https://formspree.io/f/xnjbbyaa`. JavaScript adds pending, success, server/network failure, and 20-second timeout states while retaining a native HTML POST fallback. Successful delivery and endpoint ownership require a separately authorized real submission or Formspree account inspection.
 
-To edit the about section: 
+## Deployment
 
-1) Change the social media links to your own
-2) Edit class "About" in index.html 
+GitHub Pages publishes the root of `main` to `https://giblinibits.com/`; `CNAME` retains the custom domain. No new hosting provider is required. Update shared CSS/JS query versions on every changed deployment. Keep canonical/OG URLs on the Giblinibits domain and `sitemap.xml` limited to indexable pages; `robots.txt` allows crawlers to read the `noindex` directives on legacy pages.
 
-To edit the merch section:
-
-1) Compress your pictures and reduce pixels to optimize load time
-2) Copy your pictures to dir /pictures/merch
-3) Substitute your picture name in classes ".a, .b, .c", ect... in style.css
-4) Substitute your picture name in class "grid" in index.html
-
-To edit the music section:
-
-1) Edit class "Music" in index.html
-2) Change the music links to your own
-3) Substitute your picture name in class "music-hero" in style.css
-
-To add featured songs:
-1) Edit your song using a DAW into a 30 second clip preview to optimize load and streaming time
-2) Place the songs in dir /music
-3) Edit array var "files" in musPlayer.js 
-4) To add a song in the array, use the following format: "Your Song Title.mp3"
-
-To edit the news section:
-
-1) Compress your pictures and reduce pixels to optimize load time
-2) Copy your pictures to dir /pictures/blog
-3) Substitute your picture name in classes ".a, .b, .c", ect... in style.css
-4) Substitute your picture name and blog title in class "grid" in index.html
-5) Write your blog post in the blog_(page) html pages.
-
-To edit the press section:
-
-Edit class "Press" in index.html.
-
-To edit the video section:
-
-1) Navigate to the YoutTube video you want featured
-2) Copy the text after "v=" in the youtube link
-3) Paste the data-id text in class "youtube-player" in class "Video" in index.html 
-
-To edit the shows section:
-
-Edit class "Shows" in index.html.
-
-To edit the pictures section:
-
-1) Compress your pictures to optimize load time
-2) Copy your pictures to dir /pictures/gallery
-3) Substitute your picture name in classes ".a, .b, .c", ect... in style.css
-4) Substitute your picture name in class "grid" in index.html
-
-To edit the contact form:
-
-1) Enter your email address in form.php
-2) Customize your response messages in form.php
-
-To edit the footer:
-1) Update the footer links to your own
-2) Replace with your artist / band name in terms.html
-
-## Customize with Skins!
-
-New black and white theme available now.
-
-1) Rename css/style_black_white.css to css/style_black_white
-
-OR
-
-1) Change the href link in the header to css/style_black_white.css for all html documents
-
-## Built With
-
-* HTML5
-* CSS3
-* jQuery/JavaScript/AJAX
-* PHP5
-
-## Contributing
-
-When contributing to this repository, you may fork and submit a pull request. Add a description of what you are doing and I'll review it.
-
-## Versioning
-
-Version 2.3.0
-
-## Authors
-
-* **Matthew Waldron** - (http://waldronmatthew.com)
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
-
-Please abide by the Terms of Use and Website Credits pages.
-
-## Acknowledgments
-
-A HUGE thank you to all developers whom I used MIT licensed code from. They are listed on the "Website Credits" page. 
-
+This site originated from Matthew Waldron's musicWebTemplate. The original MIT [LICENSE](LICENSE) is retained.
