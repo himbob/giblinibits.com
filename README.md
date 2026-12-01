@@ -17,7 +17,7 @@ Official static website for Gibli Nibits: comedy music and other bad decisions.
 
 The official artist spelling is **Gibli Nibits**, exactly two words. Keep the domain and repository name `giblinibits.com` unchanged. The existing release cover is retained as requested; the social card is a separate asset.
 
-The Reverse Hind Lick is scheduled for January 1, 2027 and is not released yet. No streaming URL, social account, or subscription service has been supplied. Add confirmed listening links to `songs.html` when available. Do not turn contact enquiries into mailing-list subscriptions.
+The Reverse Hind Lick is scheduled for January 1, 2027 and is not released yet. The official pre-release destination is https://release.landr.com/059442270625. Use this LANDR page for pre-saves and streaming options as they become available. No social account or subscription service has been supplied. Do not turn contact enquiries into mailing-list subscriptions.
 
 The unused `assets/logos-v-1/`, `assets/logos-v-2/`, `assets/img/logo_primary_black.png`, root `Logotype 1024 .svg`, `pictures/`, `assets/MiniTime.mp4`, and `assets/NewSongDemo.mov` are inherited archives. They are not referenced by the active website. They remain to preserve existing source content; do not use them as Gibli Nibits branding. The old Aaron update notes are historical, not current site instructions.
 
