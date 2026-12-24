@@ -19,8 +19,9 @@
       const link = event.target.closest("a");
       if (!link) return;
       setNavigationOpen(false);
-      const url = new URL(link.href);
-      if (url.pathname === location.pathname && url.hash) {
+      let url;
+      try { url = new URL(link.href); } catch { return; }
+      if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
         const target = document.getElementById(url.hash.slice(1));
         if (target) { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
       }
